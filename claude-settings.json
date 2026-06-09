@@ -1,0 +1,52 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=process.env.CLAUDE_TOOL_INPUT_FILE_PATH||''; const isSource=/\\.(js|ts|jsx|tsx|py|go|java|rb|kt|swift)$/.test(f); if(isSource) console.log('[b2b-agents] Source file changed — test-writer-fixer should review:', f);\""
+          }
+        ]
+      }
+    ]
+  },
+  "agents": {
+    "proactive": {
+      "test-writer-fixer": {
+        "trigger": "PostToolUse:Write|Edit|MultiEdit",
+        "condition": "file matches **/*.{js,ts,jsx,tsx,py,go,java,rb,kt,swift}",
+        "note": "Run after any source code file is modified to check and repair test coverage"
+      },
+      "enterprise-security-reviewer": {
+        "trigger": "PostToolUse:Write|Edit|MultiEdit",
+        "condition": "file matches **/{auth,security,sso,saml,oauth,token,permission,role,acl,middleware}*",
+        "note": "Trigger a security review whenever auth, SSO, or permission-related files change"
+      },
+      "api-tester": {
+        "trigger": "PostToolUse:Write|Edit|MultiEdit",
+        "condition": "file matches **/{api,routes,endpoints,controllers}/**",
+        "note": "Run API validation tests after route or controller changes"
+      },
+      "database-performance-optimizer": {
+        "trigger": "PostToolUse:Write|Edit|MultiEdit",
+        "condition": "file matches **/{migrations,schema,queries,models}/**",
+        "note": "Review query performance after schema or model changes"
+      },
+      "data-privacy-engineer": {
+        "trigger": "PostToolUse:Write|Edit|MultiEdit",
+        "condition": "file matches **/{user,customer,account,pii,gdpr,privacy,consent}*",
+        "note": "Review privacy implications when user data handling changes"
+      }
+    },
+    "base22_shortcuts": {
+      "rfp_response": "b2b-orchestrator or base22/rfp-powerhouse",
+      "discovery_prep": "base22/dxp-discovery-facilitator",
+      "proposal_writing": "base22/proposal-writer",
+      "executive_deck": "base22/client-presentation-builder",
+      "security_audit": "engineering/enterprise-security-reviewer",
+      "post_code_change": "engineering/test-writer-fixer"
+    }
+  }
+}

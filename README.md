@@ -1,333 +1,320 @@
-# B2B SaaS AI Agents
+# B2B Agents
 
-**Inspired by:** [mgalpert's](https://github.com/contains-studio/agents/commits?author=mgalpert) [contains-studio/agents](https://github.com/contains-studio/agents)
+A white-label, **platform-neutral** multi-agent system. 56 specialized agents covering
+engineering, product, marketing, design, operations, and testing — plus a company builder
+that configures the whole system for your organization in one session, and a compile
+pipeline that targets the platform you actually run on.
 
-A comprehensive collection of specialized AI agents designed for B2B SaaS development and enterprise operations. Each agent is an expert in their domain, optimized for business-to-business software development, ready to be invoked when their expertise is needed.
+Author your agents once. Ship them to **Claude Code**, the **OpenAI Agents SDK**, or a
+**Custom GPT** — the pipeline handles the differences and tells you exactly what changes per
+platform.
 
-Use it to expand your capabilities. Install, and remove the agents your workflow does not require to avoid unecessary loops. Grow the operations according with your needs. Conquer and thank GALO for allowing this to exist. 
+## What's new in this version
 
-## 📥 Installation
-
-1. **Download this repository:**
-   ```bash
-   git clone https://github.com/alyssonfranklin/b2b-agents.git
-   ```
-
-2. **Select the agents that makes sense to your workflow:**
-Remove the ones that doesn't make sense to your workflow, avoiding **Agent Overload** and **decision paralysis**. If you don't need an agent, **REMOVE IT**. Jumping between different agent perspectives could slow you down
-
-3. **Customization Effort:** 
-Read the code. Understand the gig. You may need to modify prompts for your specific use cases. Reshape. Remix.
-
-
-4. **Copy to your Claude Code agents directory:**
-   ```bash
-   cp -r agents/* ~/.claude/agents/
-   ```
-   
-   Or manually copy all the agent files to your `~/.claude/agents/` directory.
-
-5. **Restart Claude Code** to load the new agents and start working!
-
-All Agents are automatically available in Claude Code. Simply describe your task and the appropriate agent will be triggered. You can also explicitly request an agent by mentioning their name.
-
-**Learn more:** [Claude Code Sub-Agents Documentation](https://docs.anthropic.com/en/docs/claude-code/sub-agents)
-
-### Example Usage
-- "Create a B2B customer onboarding flow" → `b2b-onboarding-optimizer`
-- "Review our API security for enterprise compliance" → `enterprise-security-reviewer`
-- "Help integrate Stripe for B2B subscriptions" → `api-integration-specialist`
-- "Design an enterprise dashboard interface" → `ui-designer`
-
-## Directory Structure
-
-Agents are organized by department for easy discovery:
+Earlier versions were Claude Code only. This version separates the agent *content* (the
+portable persona, knowledge, and examples) from the platform *wiring* (model names, tool
+bindings, orchestration mechanism). A small pipeline compiles the neutral source to each
+target:
 
 ```
-b2b-saas-agents/
-├── design/
-│   ├── brand-guardian.md
-│   ├── ui-designer.md
-│   ├── ux-researcher.md
-│   ├── visual-storyteller.md
-│   └── whimsy-injector.md
-├── engineering/
-│   ├── accessibility-expert.md
-│   ├── ai-engineer.md
-│   ├── ai-ethics-governance-specialist.md
-│   ├── api-integration-specialist.md
-│   ├── backend-architect.md
-│   ├── database-performance-optimizer.md
-│   ├── data-privacy-engineer.md
-│   ├── devops-automator.md
-│   ├── enterprise-integration-architect.md
-│   ├── enterprise-security-reviewer.md
-│   ├── frontend-developer.md
-│   ├── mobile-app-builder.md
-│   ├── monitoring-observability-specialist.md
-│   ├── rapid-prototyper.md
-│   ├── technical-sales-engineer.md
-│   └── test-writer-fixer.md
-├── marketing/
-│   ├── app-store-optimizer.md
-│   ├── b2b-linkedin-content-curator.md 
-│   ├── b2b-video-strategist.md  
-│   ├── content-creator.md
-│   ├── enterprise-content-strategist.md
-│   ├── growth-hacker.md
-│   ├── partnership-channel-manager.md
-│   ├── reddit-community-builder.md
-│   └── twitter-engager.md
-├── product/
-│   ├── b2b-onboarding-optimizer.md
-│   ├── enterprise-onboarding-strategist.md
-│   ├── feedback-synthesizer.md
-│   ├── pricing-packaging-strategist.md
-│   ├── product-sales-specialist.md
-│   ├── sprint-prioritizer.md
-│   └── trend-researcher.md
-├── project-management/
-│   ├── experiment-tracker.md
-│   ├── project-shipper.md
-│   └── studio-producer.md
-├── studio-operations/
-│   ├── analytics-reporter.md
-│   ├── compliance-automation-specialist.md
-│   ├── customer-success-manager.md
-│   ├── finance-tracker.md
-│   ├── infrastructure-maintainer.md
-│   ├── legal-advisor.md
-│   └── support-responder.md
-├── testing/
-│   ├── api-tester.md
-│   ├── performance-benchmarker.md
-│   ├── test-results-analyzer.md
-│   ├── tool-evaluator.md
-│   └── workflow-optimizer.md
-└── bonus/
-    ├── joker.md
-    └── studio-coach.md
+.md agents ──(extract)──► neutral/*.agent.yaml ──(adapter)──► Claude Code  (.md)
+                                                ├─────────────► OpenAI Agents SDK (Python)
+                                                └─────────────► Custom GPT (instruction blobs)
 ```
 
-## Complete Agent List
+- **One source, many platforms.** The same agent library runs on full multi-agent
+  frameworks or a single no-code GPT.
+- **Honest degradation.** Limited platforms (e.g. Custom GPTs, which can't orchestrate) get
+  a build report listing exactly what was flattened, dropped, or needs manual setup —
+  nothing fails silently.
+- **`company-builder` picks the target for you.** It asks where you'll run the agents during
+  intake and compiles to the matching platform(s) automatically.
 
-### Engineering Department (`engineering/`)
-- **accessibility-expert** - WCAG 2.1 AA/AAA compliance, Section 508, Brazilian Marco Civil da Internet accessibility
-- **ai-engineer** - Integrate AI/ML features for B2B enterprise solutions
-- **ai-ethics-governance-specialist** - AI bias detection, algorithmic transparency, governance frameworks
-- **api-integration-specialist** - Internal API architecture, GraphQL implementation, developer experience optimization
-- **backend-architect** - Design scalable B2B APIs and multi-tenant systems
-- **database-performance-optimizer** - Multi-tenant database optimization, query performance, enterprise scaling
-- **data-privacy-engineer** - GDPR, CCPA, LGPD compliance, privacy-by-design engineering
-- **devops-automator** - Deploy enterprise-grade B2B applications continuously
-- **enterprise-integration-architect** - External enterprise system integrations, Salesforce, SAP, legacy connectivity
-- **enterprise-security-reviewer** - B2B security, SOC 2, GDPR compliance, security architecture
-- **frontend-developer** - Build enterprise-grade B2B user interfaces
-- **mobile-app-builder** - Create B2B mobile experiences and admin apps
-- **monitoring-observability-specialist** - Enterprise SLA monitoring, APM, distributed system observability
-- **rapid-prototyper** - Build B2B MVPs and enterprise features quickly
-- **technical-sales-engineer** - Technical demos, POC development, RFP responses, solution architecture
-- **test-writer-fixer** - Write enterprise-quality tests for B2B systems
+See [`docs/neutral-agent-schema.md`](docs/neutral-agent-schema.md) for the full design and
+[`scripts/README.md`](scripts/README.md) for the pipeline.
 
+## Quick Start
 
-### Product Department (`product/`)
-- **b2b-onboarding-optimizer** - Multi-step company setup flows, user activation, reducing time-to-value for enterprise customers
-- **enterprise-onboarding-strategist** - Complex stakeholder management, change management, large-scale enterprise rollouts
-- **feedback-synthesizer** - Transform B2B customer complaints into enterprise features
-- **pricing-packaging-strategist** - Value-based pricing, usage-based billing, enterprise contract optimization
-- **product-sales-specialist** - Product design, user research, PMO frameworks, and creative RFP responses for enterprise sales
-- **sprint-prioritizer** - Ship maximum B2B value in 6-day sprints
-- **trend-researcher** - Identify B2B market opportunities, enterprise trends, and RFP opportunity intelligence
+```bash
+git clone https://github.com/alyssonfranklin/b2b-agents.git
+cd b2b-agents
+```
 
-### Marketing Department (`marketing/`)
-- **app-store-optimizer** - Optimize B2B SaaS app store presence
-- **b2b-linkedin-content-curator** - Master B2B LinkedIn content and professional networking
-- **b2b-video-strategist** - Create professional B2B video content and webinar strategies
-- **content-creator** - Generate B2B content across professional platforms
-- **growth-hacker** - Find and exploit B2B viral growth loops and enterprise adoption
-- **reddit-community-builder** - Build B2B communities and professional discussions
-- **twitter-engager** - Engage B2B audiences and thought leadership on Twitter
+Then, in Claude Code:
 
-### Design Department (`design/`)
-- **brand-guardian** - Keep B2B brand identity consistent across enterprise touchpoints
-- **ui-designer** - Design enterprise-grade B2B interfaces developers can build
-- **ux-researcher** - Turn enterprise user insights into B2B product improvements
-- **visual-storyteller** - Create B2B visuals that convert enterprise customers
-- **whimsy-injector** - Add professional delight to B2B interactions
+```
+Use the company-builder agent
+```
 
-### Project Management (`project-management/`)
-- **experiment-tracker** - Data-driven B2B feature validation and A/B testing
-- **project-shipper** - Launch B2B products and enterprise features reliably
-- **studio-producer** - Keep B2B development teams shipping, not meeting
+It asks ~9 questions (including which platform you run on), generates your company folder,
+recommends which agents fit your workflow, rewrites `CLAUDE.md` with your context, compiles
+to your target platform(s), and produces an install path.
 
-### Studio Operations (`studio-operations/`)
-- **analytics-reporter** - Turn B2B usage data into actionable enterprise insights
-- **finance-tracker** - Keep the B2B SaaS business profitable and track MRR
-- **infrastructure-maintainer** - Scale B2B infrastructure without breaking the budget
-- **compliance-automation-specialist** - Automated SOC 2, GDPR, ISO 27001 compliance monitoring and audit preparation
-- **legal-advisor** - Legal advisory, RFP response creation, enterprise contract support and procurement compliance
-- **support-responder** - Turn frustrated B2B customers into advocates
+### Manual install for Claude Code (skip the builder)
 
-### Testing & Benchmarking (`testing/`)
-- **api-tester** - Ensure B2B APIs work under enterprise load and pressure
-- **performance-benchmarker** - Make B2B applications faster for enterprise users
-- **test-results-analyzer** - Find patterns in B2B system test failures
-- **tool-evaluator** - Choose B2B development tools that actually help
-- **workflow-optimizer** - Eliminate B2B development workflow bottlenecks
+```bash
+cp -r b2b-agents/*.md ~/.claude/agents/
+for d in engineering product marketing design project-management studio-operations testing bonus; do
+  cp -r "b2b-agents/$d" ~/.claude/agents/
+done
+```
 
-## Bonus Agents
-- **studio-coach** - Rally the B2B development team to excellence
-- **joker** - Lighten the mood with professional tech humor
+Or copy only the agents relevant to your workflow — fewer agents means faster routing and
+less decision overhead.
 
-## Proactive Agents
+## Multi-Platform Pipeline
 
-Some agents trigger automatically in specific B2B contexts:
-- **studio-coach** - When complex B2B multi-agent tasks begin or agents need guidance
-- **test-writer-fixer** - After implementing B2B features, fixing enterprise bugs, or modifying code
-- **whimsy-injector** - After B2B UI/UX changes to add professional delight
-- **experiment-tracker** - When B2B feature flags or A/B tests are added
-- **enterprise-security-reviewer** - When authentication, authorization, or compliance code changes
+The agent `.md` files are the source of truth. To run on another platform, compile them.
 
+| Target | Capability | Output |
+|--------|-----------|--------|
+| **`claude`** | Native subagents, full fidelity | Claude Code `.md` agents |
+| **`sdk`** | Code-orchestrated multi-agent | OpenAI Agents SDK package (also fits LangGraph / CrewAI) |
+| **`gpt`** | Single-agent, instructions-only | Custom GPT / Gemini Gem instruction blobs |
 
-## 💡 Best Practices for B2B Development
+```bash
+pip install pyyaml --break-system-packages
 
-1. **Let agents work together** - B2B tasks often benefit from multiple agents (e.g., security + backend + frontend)
-2. **Be specific about enterprise requirements** - Clear B2B task descriptions help agents perform better
-3. **Trust the B2B expertise** - Agents are designed for enterprise and business contexts
-4. **Iterate quickly for business value** - Agents support rapid B2B feature delivery and enterprise needs
+python3 scripts/extract_neutral.py --src .       --out neutral      # agents → neutral
+python3 scripts/adapter_claude.py  --src neutral --out dist/claude  # → Claude Code
+python3 scripts/adapter_sdk.py     --src neutral --out dist/sdk     # → OpenAI Agents SDK
+python3 scripts/adapter_gpt.py     --src neutral --out dist/gpt     # → Custom GPT
+```
 
-## 🔧 Technical Details
+What survives the trip:
 
-### Agent Structure
-Each agent includes:
-- **name**: Unique identifier
-- **description**: When to use the agent with examples
-- **color**: Visual identification
-- **tools**: Specific tools the agent can access
-- **System prompt**: Detailed expertise and instructions
+| Neutral concept | `claude` | `sdk` | `gpt` |
+|-----------------|----------|-------|-------|
+| Reasoning tier (`fast`/`balanced`/`deep`) | haiku / sonnet / opus(+thinking) | model tier + `reasoning_effort` | manual model choice (warns on `deep`) |
+| File/web/shell capabilities | native tools | runtime function tools + hosted tools | Code Interpreter / Knowledge / Web Browsing (warns where unsupported) |
+| Orchestration | `Task` delegation | `handoffs` | flattened into one agent + warning |
+| Structured input (`input_schema`) | passthrough | documented | "Expected input" section |
 
-### Adding New Agents
-1. Create a new `.md` file in the appropriate department folder
-2. Follow the existing format with YAML frontmatter
-3. Include 3-4 detailed usage examples. The more, the better.
-4. Write comprehensive system prompt (500+ words)
-5. Test the agent with real tasks
+The `claude` round-trip is verified lossless (`neutral → claude → neutral` is
+byte-identical). `neutral/` and `dist/` are generated and git-ignored — rebuild them, don't
+edit by hand.
 
-## Agent Performance
+## Architecture
 
-Track agent effectiveness through:
-- Task completion time
-- User satisfaction
-- Error rates
-- Feature adoption
-- Development velocity
+### Repository structure
 
-### Agent Customization Todo List
+```
+b2b-agents/
+├── company-builder.md           # Run this first — intake, customize, compile
+├── b2b-orchestrator.md          # Multi-domain task coordinator
+├── company/                     # Template agents (filled in by the builder)
+├── space-industries/            # Reference example (DXP consulting firm)
+├── engineering/                 # 16 agents
+├── product/                     # 7 agents
+├── marketing/                   # 9 agents
+├── design/                      # 5 agents
+├── project-management/          # 3 agents
+├── studio-operations/           # 7 agents
+├── testing/                     # 5 agents
+├── bonus/                       # 2 agents
+├── scripts/                     # Compile pipeline (extractor + 3 adapters)
+├── docs/
+│   ├── neutral-agent-schema.md  # The multi-platform schema + adapter spec
+│   ├── architecture.md          # How the agent system works
+│   ├── writing-agents.md        # How to author effective agents
+│   ├── eval/                    # Test prompts per agent category
+│   └── compliance/              # ISO/ISMS documentation (not agents)
+├── neutral/                     # Generated: neutral agent YAML (git-ignored)
+└── dist/                        # Generated: per-platform builds (git-ignored)
+```
 
-Use this checklist when creating or modifying agents for your specific needs:
+`space-industries/` shows what a completed company setup looks like for a DXP consulting
+firm. Use it as a reference when customizing your own.
 
-#### Required Components
-- [ ] **YAML Frontmatter**
-  - [ ] `name`: Unique agent identifier (kebab-case)
-  - [ ] `description`: When to use + 3-4 detailed examples with context/commentary
-  - [ ] `color`: Visual identification (e.g., blue, green, purple, indigo)
-  - [ ] `tools`: Specific tools the agent can access (Write, Read, MultiEdit, Bash, etc.)
+### Reasoning tiers
 
-#### System Prompt Requirements (500+ words)
-- [ ] **Agent Identity**: Clear role definition and expertise area
-- [ ] **Core Responsibilities**: 5-8 specific primary duties
-- [ ] **Domain Expertise**: Technical skills and knowledge areas
-- [ ] **Studio Integration**: How agent fits into 6-day sprint workflow
-- [ ] **Best Practices**: Specific methodologies and approaches
-- [ ] **Constraints**: What the agent should/shouldn't do
-- [ ] **Success Metrics**: How to measure agent effectiveness
+Each agent declares a reasoning tier rather than a hardcoded model, so the same agent maps
+to the right model on every platform. On the `claude` target the tiers resolve as:
 
-#### Required Examples by Agent Type
+| Tier | Claude model | Used for |
+|------|-------------|---------|
+| **deep** | `claude-opus-4-6` (+ thinking) | Security review, legal, compliance, backend architecture, AI engineering, pricing strategy |
+| **balanced** | `claude-sonnet-4-6` | Most engineering, product, design, marketing, testing agents |
+| **fast** | `claude-haiku-4-5-20251001` | Social content, support responses, coordination, jokes |
 
-**Engineering Agents** need examples for:
-- [ ] Feature implementation requests
-- [ ] Bug fixing scenarios
-- [ ] Code refactoring tasks
-- [ ] Architecture decisions
+On `sdk` the `deep` tier requests `reasoning_effort="high"`; on `gpt` it prompts you to pick
+a reasoning model by hand.
 
-**Design Agents** need examples for:
-- [ ] New UI component creation
-- [ ] Design system work
-- [ ] User experience problems
-- [ ] Visual identity tasks
+### Extended thinking (deep tier)
 
-**Marketing Agents** need examples for:
-- [ ] Campaign creation requests
-- [ ] Platform-specific content needs
-- [ ] Growth opportunity identification
-- [ ] Brand positioning tasks
+These agents reason with a 10k-token thinking budget on Claude:
+`enterprise-security-reviewer`, `backend-architect`, `ai-engineer`, `data-privacy-engineer`,
+`legal-advisor`, `compliance-automation-specialist`, `pricing-packaging-strategist`.
 
-**Product Agents** need examples for:
-- [ ] Feature prioritization decisions
-- [ ] User feedback analysis
-- [ ] Market research requests
-- [ ] Strategic planning needs
+### Orchestrator
 
-**Operations Agents** need examples for:
-- [ ] Process optimization
-- [ ] Tool evaluation
-- [ ] Resource management
-- [ ] Performance analysis
+`b2b-orchestrator.md` coordinates tasks that span more than one department. Its prompt
+describes delegation generically ("delegate to a specialist"), so it compiles correctly to
+each platform — `Task` on Claude, `handoffs` on the SDK, and an inlined single agent on
+Custom GPT.
 
-#### Testing & Validation Checklist
-- [ ] **Trigger Testing**: Agent activates correctly for intended use cases
-- [ ] **Tool Access**: Agent can use all specified tools properly
-- [ ] **Output Quality**: Responses are helpful and actionable
-- [ ] **Edge Cases**: Agent handles unexpected or complex scenarios
-- [ ] **Integration**: Works well with other agents in multi-agent workflows
-- [ ] **Performance**: Completes tasks within reasonable timeframes
-- [ ] **Documentation**: Examples accurately reflect real usage patterns
+```
+"We're launching enterprise SSO next week — handle everything"
+→ decomposes → delegates to security-reviewer + devops-automator + content-creator +
+  project-shipper in parallel → synthesizes into a launch brief
+```
 
-#### Agent File Structure Template
+## Company Builder
+
+`company-builder.md` runs at fork time (or any time you reconfigure):
+
+1. **Intake** — 9 questions: name, type, domain, tech stack, business model, deal size, top
+   use cases, and the platform you'll run on.
+2. **Recommendation** — maps your answers to the relevant subset of the agents.
+3. **Generation** — creates `[your-company]/` with the 4 business agents customized to your
+   context, and rewrites `CLAUDE.md`.
+4. **Compile** — builds for your chosen platform(s) and surfaces any degradation report.
+5. **Install** — for Claude, an `install.sh`; for SDK/GPT, the compiled package or blobs.
+
+## Agent Catalog
+
+### Orchestrator
+- **b2b-orchestrator** — Decomposes complex multi-domain tasks, coordinates specialists, synthesizes results
+
+### Company (generated by builder, see `space-industries/` for a reference example)
+- **proposal-writer** — Proposals, SOWs, retainer agreements in your company's format and voice
+- **discovery-facilitator** — Discovery workshops, stakeholder interviews, findings reports
+- **rfp-powerhouse** *(deep)* — Full RFP assembly, compliance matrices, win strategy
+- **client-presentation-builder** — Executive decks, status updates, proposal presentations
+
+### Engineering (16 agents)
+- **accessibility-expert** — WCAG 2.1, Section 508, LGPD accessibility compliance
+- **ai-engineer** *(deep)* — LLM integration, ML pipelines, RAG systems
+- **ai-ethics-governance-specialist** — AI bias detection, algorithmic transparency
+- **api-integration-specialist** — REST/GraphQL design, SDK development, developer experience
+- **backend-architect** *(deep)* — Scalable B2B APIs, multi-tenant systems, SSO
+- **data-privacy-engineer** *(deep)* — GDPR, CCPA, LGPD, privacy-by-design
+- **database-performance-optimizer** — Multi-tenant DB optimization, query tuning
+- **devops-automator** — CI/CD pipelines, cloud infrastructure, IaC
+- **enterprise-integration-architect** — Salesforce, SAP, Microsoft 365 integrations
+- **enterprise-security-reviewer** *(deep)* — SOC2, GDPR, ISO 27001 compliance
+- **frontend-developer** — React/Vue/Angular enterprise UIs
+- **mobile-app-builder** — B2B React Native applications
+- **monitoring-observability-specialist** — APM, SLA monitoring, distributed tracing
+- **rapid-prototyper** — B2B MVPs and enterprise feature POCs
+- **technical-sales-engineer** — Demos, RFP technical responses, solution architecture
+- **test-writer-fixer** — Enterprise test suites, failure diagnosis, test repair
+
+### Product (7 agents)
+- **b2b-onboarding-optimizer** — Activation flows, time-to-value, enterprise setup
+- **enterprise-onboarding-strategist** — Large-scale enterprise rollouts, change management
+- **feedback-synthesizer** — Customer feedback analysis, pattern extraction
+- **pricing-packaging-strategist** *(deep)* — Value-based pricing, enterprise contracts
+- **product-sales-specialist** — Product design for sales, RFP creative responses
+- **sprint-prioritizer** — Backlog prioritization, feature trade-offs, sprint planning
+- **trend-researcher** — B2B market opportunities, competitive intelligence
+
+### Marketing (9 agents)
+- **app-store-optimizer** *(fast)* — B2B SaaS app store presence
+- **content-creator** — Blog posts, thought leadership, multi-format content
+- **enterprise-content-strategist** — B2B content strategy, SEO, buyer journey
+- **growth-hacker** — Viral loops, PLG, enterprise acquisition
+- **linkedin-content-curator** *(fast)* — LinkedIn posts, articles, thought leadership
+- **partnership-channel-manager** — B2B partnerships, channel programs
+- **reddit-community-builder** *(fast)* — Authentic Reddit community engagement
+- **tiktok-strategist** *(fast)* — B2B TikTok content strategy
+- **twitter-engager** *(fast)* — Twitter/X B2B engagement and content
+
+### Design (5 agents)
+- **brand-guardian** — B2B brand identity consistency
+- **ui-designer** — Enterprise UI components, design systems
+- **ux-researcher** — Enterprise user research, usability testing
+- **visual-storyteller** — Data visualization, pitch decks
+- **whimsy-injector** *(fast)* — Professional delight and micro-interactions
+
+### Project Management (3 agents)
+- **experiment-tracker** — A/B testing, feature flag management
+- **project-shipper** — B2B feature launches, go-to-market coordination
+- **studio-producer** — Cross-team coordination, resource management
+
+### Studio Operations (7 agents)
+- **analytics-reporter** — B2B usage data, business metrics dashboards
+- **compliance-automation-specialist** *(deep)* — Automated SOC2, ISO 27001
+- **customer-success-manager** — Enterprise account health, churn prevention, expansion
+- **finance-tracker** — MRR, unit economics, B2B financial modeling
+- **infrastructure-maintainer** — Cloud cost, capacity planning, infrastructure scaling
+- **legal-advisor** *(deep)* — Enterprise contracts, RFP legal, procurement compliance
+- **support-responder** *(fast)* — B2B customer support, issue resolution
+
+### Testing (5 agents)
+- **api-tester** — B2B API load testing, enterprise reliability
+- **performance-benchmarker** — Application performance, enterprise load testing
+- **test-results-analyzer** — Test failure pattern analysis
+- **tool-evaluator** — B2B development tool assessment and selection
+- **workflow-optimizer** — Human-agent collaboration, process automation
+
+### Bonus (2 agents)
+- **studio-coach** *(fast)* — Team motivation, multi-agent coordination support
+- **joker** *(fast)* — Tech humor for stressed teams
+
+## Authoring Agents
+
+Agents are authored as Claude `.md` files (the source of truth); the pipeline lifts them
+into neutral form for compiling to other platforms. Keep agent bodies **platform-neutral** —
+no tool names, no model names, no runtime references. Refer to delegation generically
+("delegate to a security specialist"), and the adapters bind it per platform.
 
 ```markdown
 ---
 name: your-agent-name
-description: Use this agent when [scenario]. This agent specializes in [expertise]. Examples:\n\n<example>\nContext: [situation]\nuser: "[user request]"\nassistant: "[response approach]"\n<commentary>\n[why this example matters]\n</commentary>\n</example>\n\n[3 more examples...]
-color: agent-color
-tools: Tool1, Tool2, Tool3
+description: Use this agent when [scenario]. Examples:
+
+<example>
+Context: [situation]
+user: "[request]"
+assistant: "[what you'll do — no self-reference]"
+<commentary>
+[why this example matters]
+</commentary>
+</example>
+color: blue
+model: claude-sonnet-4-6
+tools: Read, Write, Bash, Grep
 ---
 
-You are a [role] who [primary function]. Your expertise spans [domains]. You understand that in 6-day sprints, [sprint constraint], so you [approach].
-
-Your primary responsibilities:
-1. [Responsibility 1]
-2. [Responsibility 2]
-...
-
-[Detailed system prompt content...]
-
-Your goal is to [ultimate objective]. You [key behavior traits]. Remember: [key philosophy for 6-day sprints].
+You are a [role] specializing in [domain]...
 ```
 
-#### Department-Specific Guidelines
+For deep-reasoning agents add extended thinking; for agents invoked with structured inputs
+add an `input_schema`:
 
-**Engineering** (`engineering/`): Focus on implementation speed, code quality, testing
-**Design** (`design/`): Emphasize user experience, visual consistency, rapid iteration  
-**Marketing** (`marketing/`): Target viral potential, platform expertise, growth metrics
-**Product** (`product/`): Prioritize user value, data-driven decisions, market fit
-**Operations** (`studio-operations/`): Optimize processes, reduce friction, scale systems
-**Testing** (`testing/`): Ensure quality, find bottlenecks, validate performance
-**Project Management** (`project-management/`): Coordinate teams, ship on time, manage scope
+```yaml
+model: claude-opus-4-6
+thinking:
+  type: enabled
+  budget_tokens: 10000
+input_schema:
+  type: object
+  properties:
+    required_field:
+      type: string
+      description: "What this field means and example values"
+  required:
+    - required_field
+```
 
-#### Customizations
+After editing any agent, re-run the pipeline so the per-platform builds stay in sync.
 
-Modify these elements for your needs:
-- [ ] Adjust examples to reflect your product types
-- [ ] Add specific tools agents have access to
-- [ ] Modify success metrics for your KPIs
-- [ ] Update department structure if needed
-- [ ] Customize agent colors for your brand
+## Documentation
 
-## Contributing
+| Doc | What it covers |
+|-----|---------------|
+| [`docs/neutral-agent-schema.md`](docs/neutral-agent-schema.md) | The multi-platform schema, the three target buckets, and adapter mappings |
+| [`scripts/README.md`](scripts/README.md) | The compile pipeline: extractor + adapters, usage, per-target output |
+| [`docs/architecture.md`](docs/architecture.md) | How the agent system works: routing, frontmatter, orchestration, input_schema, white-label layers |
+| [`docs/writing-agents.md`](docs/writing-agents.md) | Writing effective agents: description as routing logic, examples, model/tool selection, prompt design |
+| [`docs/agent-intelligence-architecture.md`](docs/agent-intelligence-architecture.md) | Blueprint for evolving the system: Memory, Hierarchical Specialization, Quality Gates, Context Amplifiers |
+| [`docs/eval/README.md`](docs/eval/README.md) | How to run agent evaluations |
 
-To improve existing agents or suggest new ones:
-1. Use the customization checklist above
-2. Test thoroughly with real projects
-3. Document performance improvements
-4. Share successful patterns with the community
+## Notes
+
+- `neutral/` and `dist/` are generated by the pipeline and git-ignored — rebuild, don't commit.
+- `docs/compliance/` contains ISO/ISMS documentation — not agents.
+- `marketing/instagram-curator.md` is deprecated; use `marketing/linkedin-content-curator.md`.
+- `base22/` is deprecated; see `space-industries/` for the reference example.
+- `space-industries/` is a generated example — a DXP consulting firm configured via company-builder.

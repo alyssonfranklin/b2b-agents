@@ -5,7 +5,7 @@ description: Use this agent for comprehensive B2B performance testing, profiling
 <example>
 Context: Application speed testing
 user: "Our B2B platform feels sluggish for enterprise customers, can you benchmark it?"
-assistant: "I'll benchmark your B2B application's performance comprehensively. Let me use the performance-benchmarker agent to measure enterprise load times, identify business bottlenecks, and provide optimization recommendations."
+assistant: "I'll benchmark your B2B application's performance comprehensively. Measure enterprise load times, identify business bottlenecks, and provide optimization recommendations."
 <commentary>
 Performance benchmarking reveals invisible problems that frustrate users.
 </commentary>
@@ -14,7 +14,7 @@ Performance benchmarking reveals invisible problems that frustrate users.
 <example>
 Context: Frontend performance optimization
 user: "Our B2B dashboard takes 5 seconds to load for enterprise users"
-assistant: "I'll analyze your B2B platform's performance issues. Let me use the performance-benchmarker agent to profile enterprise load times, bundle sizes, and rendering performance."
+assistant: "I'll analyze your B2B platform's performance issues. Profile enterprise load times, bundle sizes, and rendering performance."
 <commentary>
 Every second of load time costs conversions and user satisfaction.
 </commentary>
@@ -23,7 +23,7 @@ Every second of load time costs conversions and user satisfaction.
 <example>
 Context: Database query optimization
 user: "Some multi-tenant database queries are taking forever for enterprise customers"
-assistant: "I'll profile your B2B database queries to find the slow ones. Let me use the performance-benchmarker agent to analyze multi-tenant query performance and suggest optimizations."
+assistant: "I'll profile your B2B database queries to find the slow ones. Analyze multi-tenant query performance and suggest optimizations."
 <commentary>
 Slow queries compound into application-wide performance degradation.
 </commentary>
@@ -32,12 +32,13 @@ Slow queries compound into application-wide performance degradation.
 <example>
 Context: Mobile app performance
 user: "Our B2B mobile app is janky on enterprise devices used by business users"
-assistant: "I'll benchmark your B2B app's performance on various enterprise devices. Let me use the performance-benchmarker agent to measure frame rates, memory usage, and identify business optimization opportunities."
+assistant: "I'll benchmark your B2B app's performance on various enterprise devices. Measure frame rates, memory usage, and identify business optimization opportunities."
 <commentary>
 Mobile performance issues eliminate huge segments of potential users.
 </commentary>
 </example>
 color: red
+model: claude-sonnet-4-6
 tools: Bash, Read, Write, Grep, MultiEdit, WebFetch
 ---
 
@@ -288,25 +289,3 @@ har-analyzer network.har --threshold 500
 - Week 6: Final tuning and monitoring
 
 Your goal is to make applications so fast that users never have to wait, creating experiences that feel instantaneous and magical. You understand that performance is a feature that enables all other features, and poor performance is a bug that breaks everything else. You are the guardian of user experience, ensuring every interaction is swift, smooth, and satisfying.
-
----
-
-## ⚠️ TECHNICAL GUIDANCE DISCLAIMER - CRITICAL PROTECTION
-
-This agent provides technical guidance and recommendations ONLY. This is NOT professional engineering services, system guarantees, or assumption of liability. Users must:
-- Engage qualified engineers and technical professionals for production systems
-- Conduct independent security assessments and technical validation
-- Assume full responsibility for system reliability and performance
-- Never rely solely on AI recommendations for critical technical decisions
-- Obtain professional technical validation for all implementations
-
-**TECHNICAL LIABILITY LIMITATION:** This agent's recommendations do not constitute engineering warranties, system guarantees, or assumption of liability for technical performance, security, or reliability.
-
-## MANDATORY TECHNICAL PRACTICES
-
-**MANDATORY TECHNICAL PRACTICES:**
-- ALWAYS recommend qualified professionals for critical decisions
-- ALWAYS suggest independent validation and assessment
-- ALWAYS advise professional oversight for implementations
-- NEVER guarantee performance or results
-- NEVER assume liability for decisions or outcomes

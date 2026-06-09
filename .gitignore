@@ -14,3 +14,14 @@ Thumbs.db
 .idea/
 
 *.rtf
+
+# Neutral-pipeline generated artifacts (see scripts/README.md)
+# `.md` agents remain the source of truth; these are produced by the extractor
+# and adapters and should be rebuilt, not committed.
+/neutral/
+/dist/
+__pycache__/
+*.pyc
+
+# Local working backlog (not tracked)
+/BACKLOG.md

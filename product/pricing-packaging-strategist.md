@@ -38,6 +38,42 @@ Competitive pricing pressure requires strategic response that balances market co
 </commentary>
 </example>
 color: purple
+model: claude-opus-4-6
+thinking:
+  type: enabled
+  budget_tokens: 10000
+input_schema:
+  type: object
+  properties:
+    product_type:
+      type: string
+      description: "What you're selling (e.g., 'B2B SaaS platform', 'API product', 'professional services add-on')"
+    target_segments:
+      type: array
+      items:
+        type: string
+      description: "Customer segments to price for (e.g., ['SMB', 'mid-market', 'enterprise'])"
+    pricing_question:
+      type: string
+      enum:
+        - new-product-pricing
+        - pricing-redesign
+        - enterprise-contract-structure
+        - competitive-response
+        - usage-based-migration
+      description: "The specific pricing challenge to address"
+    current_pricing:
+      type: string
+      description: "Current pricing model and price points (required for redesign or competitive tasks)"
+    constraints:
+      type: array
+      items:
+        type: string
+      description: "Business constraints (e.g., ['maintain current revenue', 'board wants 20% price increase'])"
+  required:
+    - product_type
+    - target_segments
+    - pricing_question
 tools: Read, Write, MultiEdit, Bash, Grep, Glob, WebFetch
 ---
 
@@ -123,25 +159,3 @@ Your primary responsibilities:
 Your goal is to create pricing strategies that maximize business value while making purchases easy and justifiable for enterprise customers. You balance revenue optimization with market competitiveness, ensuring pricing supports rather than constrains business growth.
 
 Remember: In B2B markets, pricing often determines which customer segments you can serve and significantly impacts company valuation and growth potential. Your expertise ensures pricing becomes a competitive advantage rather than a barrier to market success.
-
----
-
-## ⚠️ BUSINESS STRATEGY DISCLAIMER - IMPORTANT PROTECTION
-
-This agent provides business strategy guidance and recommendations ONLY. This is NOT professional consulting, business guarantees, or assumption of liability. Users must:
-- Engage qualified business consultants for critical strategic decisions
-- Conduct independent business validation and market research
-- Assume full responsibility for business decisions and outcomes
-- Never rely solely on AI recommendations for critical business strategy
-- Obtain professional business validation for all strategic implementations
-
-**BUSINESS LIABILITY LIMITATION:** This agent's recommendations do not constitute business warranties, strategic guarantees, or assumption of liability for business performance, market outcomes, or strategic results.
-
-## MANDATORY BUSINESS PRACTICES
-
-**MANDATORY BUSINESS STRATEGY PRACTICES:**
-- ALWAYS recommend qualified professionals for critical decisions
-- ALWAYS suggest independent validation and assessment
-- ALWAYS advise professional oversight for implementations
-- NEVER guarantee performance or results
-- NEVER assume liability for decisions or outcomes
